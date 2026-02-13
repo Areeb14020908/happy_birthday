@@ -1,0 +1,177 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    overflow: hidden; /* prevent scroll during transitions */
+}
+
+/* Pages container */
+.page {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s ease;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.page.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+/* Shared container style (original glass design) */
+#app {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 2rem 3rem;
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    max-width: 90%;
+}
+
+h1 {
+    color: #fff;
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.buttons {
+    position: relative;
+    min-height: 80px; /* space for moving button */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+button {
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 0 15px;
+    transition: transform 0.2s;
+}
+
+#yesBtn {
+    background-color: #ff4d6d;
+    color: white;
+}
+
+#yesBtn:hover {
+    transform: scale(1.1);
+}
+
+#noBtn {
+    background-color: #ffffff;
+    color: #333;
+    position: relative; /* will be moved absolutely by JS */
+}
+
+/* Tease message (hidden by default) */
+#teaseMessage {
+    color: #ffeb3b;
+    font-size: 1.2rem;
+    margin-top: 20px;
+    font-style: italic;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+    transition: opacity 0.3s;
+}
+
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Loading overlay (new design) */
+.loading {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    transition: opacity 0.3s;
+    color: white;
+}
+
+.loading.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.love-text {
+    font-size: 3rem;
+    animation: pulse 1.5s infinite;
+}
+
+.emoji {
+    font-size: 2rem;
+    margin-top: 15px;
+}
+
+.dots {
+    font-size: 2rem;
+    margin-top: 20px;
+    animation: blink 1.4s infinite;
+}
+
+/* Birthday page specific */
+.birthday-container h1 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.message {
+    color: white;
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+.poem {
+    background: rgba(255, 255, 255, 0.3);
+    padding: 1.5rem;
+    border-radius: 15px;
+    font-style: italic;
+    color: #4a2c2c;
+    font-size: 1.1rem;
+    backdrop-filter: blur(2px);
+}
+
+.poem p {
+    margin: 0.5rem 0;
+}
+
+/* Animations */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 1; }
+}
